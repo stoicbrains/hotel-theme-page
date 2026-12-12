@@ -1,26 +1,150 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ==========================================================================
+   DESIGN TOKENS
+   Single source of truth. Every utility (bg-paper, text-ink, font-display,
+   text-display-xl, ease-out-expo, py-section …) is generated from here.
+   Retheme the template by editing this block only.
+   ========================================================================== */
+
+@theme {
+  /* ---- Color · minimalist neutral ramp ---------------------------------- */
+  --color-*: initial; /* drop Tailwind's default palette: tokens only */
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-paper: #f6f4ef;     /* page background */
+  --color-sand: #ece8df;      /* raised surface / alt section */
+  --color-stone: #d9d3c7;     /* borders strong, image placeholders */
+  --color-line: #e2ddd3;      /* hairlines */
+  --color-mute: #8a857c;      /* secondary text */
+  --color-graphite: #4a4741;  /* body text */
+  --color-ink: #1c1b19;       /* headings, primary actions */
+  --color-accent: #8c7a5b;    /* single restrained accent (bronze) */
+
+  /* ---- Typography ------------------------------------------------------- */
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--letter-spacing: 0.22em;
+  --text-eyebrow--line-height: 1;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+
+  --text-lead: clamp(1.125rem, 0.9rem + 0.6vw, 1.375rem);
+  --text-lead--line-height: 1.6;
+
+  --text-display-sm: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+  --text-display-sm--line-height: 1.15;
+
+  --text-display-md: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
+  --text-display-md--line-height: 1.05;
+  --text-display-md--letter-spacing: -0.01em;
+
+  --text-display-xl: clamp(3.25rem, 1.5rem + 7vw, 9rem);
+  --text-display-xl--line-height: 0.95;
+  --text-display-xl--letter-spacing: -0.02em;
+
+  /* ---- Spacing (layout-level; base 0.25rem scale still available) ------- */
+  --spacing-gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  --spacing-section: clamp(5rem, 3rem + 8vw, 11rem);
+  --spacing-header: 5rem;
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --container-site: 88rem;
+  --container-copy: 40rem;
+
+  /* ---- Radius (minimal: mostly square) ---------------------------------- */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-pill: 999px;
+
+  /* ---- Motion ----------------------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --duration-fast: 200ms;
+  --duration-base: 500ms;
+  --duration-slow: 1200ms;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ==========================================================================
+   BASE
+   ========================================================================== */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-graphite);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    font-weight: 400;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-ink);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ==========================================================================
+   COMPONENT UTILITIES
+   ========================================================================== */
+
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--duration-base) var(--ease-out-expo);
+  &:hover {
+    background-size: 100% 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
