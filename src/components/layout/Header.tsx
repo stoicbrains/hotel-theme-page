@@ -65,17 +65,6 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-4">
-            <a
-              href={site.booking.engineUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(
-                "hidden sm:inline-flex border px-5 py-3 text-eyebrow uppercase transition-colors duration-(--duration-base)",
-                light ? "border-white/70 hover:bg-white hover:text-ink" : "border-ink hover:bg-ink hover:text-paper",
-              )}
-            >
-              Book a stay
-            </a>
             <button
               type="button"
               onClick={() => setOpen((o) => !o)}
@@ -116,10 +105,7 @@ export function Header() {
               ))}
             </ul>
             <div className="flex flex-col gap-4">
-              <a href={site.booking.engineUrl} target="_blank" rel="noopener noreferrer" className="bg-ink py-4 text-center text-eyebrow uppercase text-paper">
-                Book a stay ↗
-              </a>
-              <p className="eyebrow">{site.booking.phone} · {site.booking.email}</p>
+              <p className="eyebrow">{site.booking.phone}</p>
             </div>
           </motion.div>
         )}

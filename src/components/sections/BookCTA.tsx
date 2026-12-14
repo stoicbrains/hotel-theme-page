@@ -1,9 +1,8 @@
 import { site } from "@/config/site";
 import { Reveal, SplitReveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
-import { BookingBar } from "./BookingBar";
 
-/** Closing conversion block: search + every booking channel. */
+/** Closing block: redirect links to every booking channel. */
 export function BookCTA({ title = "Come and stay a while" }: { title?: string }) {
   return (
     <section id="book" className="bg-sand py-section scroll-mt-header">
@@ -13,14 +12,11 @@ export function BookCTA({ title = "Come and stay a while" }: { title?: string })
           <SplitReveal text={title} className="mt-6 max-w-[14ch] text-display-md" />
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-copy text-lead">
-              Book direct for the best rate, a welcome bottle and free airport transfers.
+              Choose where you would like to book, or call us and we will help.
             </p>
           </Reveal>
         </div>
-        <Reveal className="mt-14">
-          <BookingBar className="border border-stone" />
-        </Reveal>
-        <Reveal className="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <Reveal className="mt-14 flex flex-wrap items-center justify-center gap-3">
           {site.booking.channels.map((c, i) => (
             <Button key={c.label} href={c.href} external variant={i === 0 ? "solid" : "outline"}>
               {c.label}

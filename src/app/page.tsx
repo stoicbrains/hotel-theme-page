@@ -5,7 +5,6 @@ import { Rooms } from "@/components/sections/Rooms";
 import { Band } from "@/components/sections/Band";
 import { Experiences } from "@/components/sections/Experiences";
 import { Gallery } from "@/components/sections/Gallery";
-import { Testimonials } from "@/components/sections/Testimonials";
 import { BookCTA } from "@/components/sections/BookCTA";
 
 export default function Home() {
@@ -16,13 +15,12 @@ export default function Home() {
       <Rooms />
       <Band
         image={site.images.band}
-        alt="Pool facing the sea"
-        quote="The tide sets the timetable here."
-        cite="Saltwood House"
+        alt="Double room with maroon bedding"
+        quote="A peaceful stay in a sacred city."
+        cite="Hotel Satyam Residency"
       />
       <Experiences />
       <Gallery />
-      <Testimonials />
       <BookCTA />
     </>
   );

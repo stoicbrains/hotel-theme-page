@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
-  { q: "What time is check-in and check-out?", a: "Check-in from 2 pm, check-out by 11 am. Ask and we will stretch either when the house allows." },
-  { q: "How do I get there?", a: "45 minutes from Kochi airport. Book direct and the transfer is on us." },
-  { q: "Are children and pets welcome?", a: "Children of all ages, yes. Well-behaved dogs in the Garden Room and Family House." },
-  { q: "What is the cancellation policy?", a: "Free cancellation up to 14 days before arrival on direct bookings. Partner sites set their own terms." },
+  { q: "What time is check-in and check-out?", a: "Check-in is from 11 AM and check-out is by 10 AM. Early check-in from 8 AM is available at an extra charge." },
+  { q: "How do I get there?", a: "Reach Ujjain by train at Ujjain Junction, or fly into Indore and continue by road. Message us on WhatsApp for directions." },
+  { q: "Are children welcome?", a: "Yes, families are welcome. Please check the room occupancy shown on your booking." },
+  { q: "What is the cancellation policy?", a: "Terms depend on the booking channel you use and are shown before you confirm." },
 ];
 
 const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(site.location)}`;
@@ -23,7 +23,7 @@ const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(site.location)}
 export default function ContactPage() {
   return (
     <>
-      <PageHero eyebrow="Contact us" title="Write, call, or just turn up" image={site.images.contactHero} alt="The house entrance" />
+      <PageHero eyebrow="Contact us" title="Write, call, or just turn up" image={site.images.contactHero} alt="Hotel Satyam Residency entrance at night" />
 
       <section className="py-section">
         <div className="container-site grid gap-20 lg:grid-cols-12">
@@ -34,9 +34,6 @@ export default function ContactPage() {
                 <a href={`tel:${site.booking.phone.replace(/\s/g, "")}`} className="mt-4 block font-display text-display-sm text-ink link-underline w-fit">
                   {site.booking.phone}
                 </a>
-                <a href={`mailto:${site.booking.email}`} className="mt-2 block text-ink link-underline w-fit">
-                  {site.booking.email}
-                </a>
               </div>
               <div>
                 <p className="eyebrow">Address</p>
@@ -45,19 +42,14 @@ export default function ContactPage() {
                   Open in Maps ↗
                 </a>
               </div>
-              <div>
-                <p className="eyebrow">Front desk</p>
-                <p className="mt-4">Every day, 7 am – 11 pm IST</p>
-              </div>
               <div className="flex flex-col items-start gap-3">
-                <Button href={site.booking.engineUrl} external>Book a stay</Button>
                 <Button href={site.booking.whatsapp} external variant="outline">WhatsApp us</Button>
               </div>
             </Reveal>
           </aside>
 
           <div className="lg:col-span-7 lg:col-start-6">
-            <SectionHeading eyebrow="Enquiries" title="Send us a note" />
+            <SectionHeading eyebrow="Enquiries" title="Message us on WhatsApp" />
             <Reveal className="mt-14">
               <ContactForm />
             </Reveal>

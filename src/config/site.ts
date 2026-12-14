@@ -4,62 +4,54 @@
  * No component hard-codes a link.
  */
 
-const img = (id: string, w = 2000) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+/** Photos live in /public/photos. Swap a file there, or point a slot below at a different one. */
+const photo = (file: string) => `/photos/${file}`;
+/** Room photos, in carousel order. */
+const room = (file: string) => `/photos/rooms/${file}`;
 
 export const site = {
-  name: "Saltwood House",
-  tagline: "A quiet house by the sea",
+  name: "Hotel Satyam Residency",
+  tagline: "A peaceful stay in sacred Ujjain",
   description:
-    "Saltwood House is a small coastal retreat of eleven rooms, built for slow mornings, long tables and the sound of the tide.",
-  location: "Coastal Road 14, Kerala, India",
+    "Hotel Satyam Residency is a top-rated hotel in Ujjain, ranked among the top 10 on Booking.com, with comfortable rooms for pilgrims, families and travellers.",
+  location: "1 Mahesh Vihar Colony, Ujjain - Indore Road, Ujjain, Madhya Pradesh, India",
 
   /* ---- Booking links (external) ---------------------------------------- */
   booking: {
-    // Main booking engine. The booking bar appends ?checkin=&checkout=&guests=
-    engineUrl: "https://booking.example.com/saltwood",
-    phone: "+91 98765 43210",
-    email: "stay@saltwoodhouse.com",
-    whatsapp: "https://wa.me/919876543210",
+    // External booking pages only. No booking happens on this site.
+    phone: "+91 79740 80841",
+    whatsapp: "https://wa.me/917974080841",
     channels: [
-      { label: "Book direct", href: "https://booking.example.com/saltwood" },
-      { label: "Airbnb", href: "https://www.airbnb.com/" },
-      { label: "Booking.com", href: "https://www.booking.com/" },
-      { label: "Expedia", href: "https://www.expedia.com/" },
+      { label: "MakeMyTrip", href: "https://www.makemytrip.com/hotels/hotel-details/?hotelId=202508051833019477&topHtlId=202508051833019477&city=CTXUJ&country=IN&locusId=CTXUJ&locusType=city&searchText=Hotel+satyam+residency&isPropSearch=T" },
+      { label: "Booking.com", href: "https://www.booking.com/hotel/in/satyam-residency-ujjain.en-gb.html" },
+      { label: "Goibibo", href: "https://www.goibibo.com/hotels/hotel-details/?searchText=Hotel%20satyam%20residency&locusId=CTXUJ&locusType=city&cityCode=CTXUJ&cc=IN&giHotelId=5728180808727355621&mmtId=202508051833019477&topHtlId=202508051833019477&sType=hotel" },
     ],
-    giftVoucherUrl: "https://booking.example.com/saltwood/gift",
   },
 
   nav: [
     { label: "Home", href: "/" },
     { label: "Rooms", href: "/#rooms" },
-    { label: "Experiences", href: "/#experiences" },
+    { label: "Nearby", href: "/#nearby" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],
 
-  socials: [
-    { label: "Instagram", href: "https://instagram.com/" },
-    { label: "Pinterest", href: "https://pinterest.com/" },
-    { label: "Tripadvisor", href: "https://tripadvisor.com/" },
-  ],
-
   images: {
-    hero: img("1613490493576-7fde63acd811", 2400),
-    intro: img("1600596542815-ffad4c1539a9"),
-    introDetail: img("1505693416388-ac5ce068fe85", 1200),
-    band: img("1540541338287-41700207dee6", 2400),
-    aboutHero: img("1600585154340-be6161a56a0c", 2400),
-    aboutStory: img("1564501049412-61c2a3083791", 1400),
-    aboutBand: img("1520250497591-112f2f40a3f4", 2400),
-    contactHero: img("1542314831-068cd1dbfeeb", 2400),
+    hero: photo("room-swan-twin.jpg"),
+    intro: photo("exterior-night.jpg"),
+    introDetail: photo("room-red-twin-tv.jpg"),
+    band: photo("room-red-double.jpg"),
+    aboutHero: photo("room-swan-single.jpg"),
+    aboutStory: photo("room-red-twin-tv.jpg"),
+    aboutBand: photo("room-blue-single.jpg"),
+    contactHero: photo("exterior-night.jpg"),
     gallery: [
-      img("1566073771259-6a8506099945", 1200),
-      img("1584132967334-10e028bd69f7", 1200),
-      img("1414235077428-338989a2e8c0", 1200),
-      img("1544161515-4ab6ce6db874", 1200),
-      img("1507652313519-d4e9174996dd", 1200),
-      img("1445019980597-93fa8acb246c", 1200),
+      photo("room-red-bed-tv.jpg"),
+      photo("room-blue-single.jpg"),
+      photo("room-blue-twin-art.jpg"),
+      photo("room-swan-single.jpg"),
+      photo("room-red-twin-art.jpg"),
+      photo("room-blue-twin.jpg"),
     ],
   },
 } as const;
@@ -71,70 +63,43 @@ export type Room = {
   size: string;
   guests: number;
   bed: string;
-  priceFrom: number;
-  image: string;
-  bookingUrl: string;
+  /** First image is the cover. Add more for the arrow carousel. */
+  images: string[];
 };
 
 export const rooms: Room[] = [
   {
-    slug: "garden-room",
-    name: "Garden Room",
-    summary: "Ground floor, linen and lime-plaster walls, a private terrace onto the frangipani garden.",
-    size: "32 m²",
-    guests: 2,
-    bed: "King",
-    priceFrom: 14500,
-    image: img("1582719478250-c89cae4dc85b", 1400),
-    bookingUrl: "https://booking.example.com/saltwood?room=garden-room",
-  },
-  {
-    slug: "sea-suite",
-    name: "Sea Suite",
-    summary: "Corner suite with a deep soaking tub and floor-to-ceiling windows facing the water.",
-    size: "54 m²",
+    slug: "deluxe-room",
+    name: "Deluxe Room",
+    summary: "A comfortable room with a queen bed, attached bathroom with jetspray, toiletries and towels, and a shaving mirror.",
+    size: "100 sq ft (9 m²)",
     guests: 3,
-    bed: "King + daybed",
-    priceFrom: 24000,
-    image: img("1590490360182-c33d57733427", 1400),
-    bookingUrl: "https://booking.example.com/saltwood?room=sea-suite",
+    bed: "1 Queen bed",
+    images: [room("deluxe-1.jpg"), room("deluxe-2.jpg"), room("deluxe-3.jpg")],
   },
   {
-    slug: "loft",
-    name: "The Loft",
-    summary: "Top-floor hideaway under timber beams, with a reading nook and a rooftop shower.",
-    size: "46 m²",
-    guests: 2,
-    bed: "King",
-    priceFrom: 19500,
-    image: img("1611892440504-42a792e24d32", 1400),
-    bookingUrl: "https://booking.example.com/saltwood?room=loft",
+    slug: "triple-bedroom",
+    name: "Triple Bedroom",
+    summary: "Air-conditioned room with Wi-Fi, in-room dining, 24-hour room service and housekeeping.",
+    size: "100 sq ft (9 m²)",
+    guests: 3,
+    bed: "1 Queen bed",
+    images: [room("triple-1.jpg"), room("triple-2.jpg"), room("triple-3.jpg"), room("triple-4.jpg"), room("triple-5.jpg"), room("triple-6.jpg"), room("triple-7.jpg"), room("triple-8.jpg"), room("triple-9.jpg")],
   },
   {
-    slug: "family-house",
-    name: "Family House",
-    summary: "Two bedrooms around a shared living room and a plunge pool, for families or friends.",
-    size: "96 m²",
-    guests: 5,
-    bed: "King + 2 twins",
-    priceFrom: 38000,
-    image: img("1631049307264-da0ec9d70304", 1400),
-    bookingUrl: "https://booking.example.com/saltwood?room=family-house",
+    slug: "city-view-family-room",
+    name: "City View Family Room",
+    summary: "A larger city-view room for families, with Wi-Fi, mineral water, in-room dining and 24-hour room service.",
+    size: "180 sq ft (17 m²)",
+    guests: 4,
+    bed: "2 Double beds",
+    images: [room("cityview-1.jpg"), room("cityview-2.jpg"), room("cityview-3.jpg"), room("cityview-4.jpg"), room("cityview-5.jpg"), room("cityview-6.jpg"), room("cityview-7.jpg"), room("cityview-8.jpg"), room("cityview-9.jpg"), room("cityview-10.jpg")],
   },
 ];
 
-export const experiences = [
-  { n: "01", title: "Morning swim", body: "Calm water before breakfast, towels and coffee waiting on the steps." },
-  { n: "02", title: "The long table", body: "Dinner from the morning catch and the kitchen garden, served at one shared table." },
-  { n: "03", title: "Slow spa", body: "Two treatment rooms, oils pressed locally, no clock on the wall." },
-  { n: "04", title: "Backwater days", body: "A wooden boat, a packed lunch and the inland canals at their quietest." },
+export const nearby = [
+  { n: "01", title: "Mahakaleshwar Temple", body: "One of the twelve Jyotirlingas and the spiritual heart of Ujjain, known for its early-morning Bhasma Aarti." },
+  { n: "02", title: "Ram Ghat on the Shipra", body: "The riverfront ghat for a holy dip and the evening aarti, and a gathering place during the Simhastha Kumbh." },
+  { n: "03", title: "Kal Bhairav Temple", body: "Dedicated to Kal Bhairav, the guardian of the city, and a regular stop on a pilgrimage to Ujjain." },
+  { n: "04", title: "Harsiddhi Temple", body: "A revered Shakti Peetha, especially atmospheric when the lamp towers are lit in the evening." },
 ];
-
-export const testimonials = [
-  { quote: "The kind of place you stop checking your phone without noticing.", name: "Ananya R.", source: "Condé Nast Traveller" },
-  { quote: "Eleven rooms, and every one of them feels like the best one.", name: "James P.", source: "Guest, March" },
-  { quote: "Unhurried, beautiful, honest. We booked again before we left.", name: "Mira & Tom", source: "Guests, December" },
-];
-
-export const formatINR = (n: number) =>
-  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);

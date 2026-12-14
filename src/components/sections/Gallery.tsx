@@ -13,7 +13,7 @@ export function Gallery() {
   return (
     <section className="overflow-hidden py-section">
       <div className="container-site">
-        <SectionHeading eyebrow="Gallery" title="Light, linen and the long view" align="center" className="mx-auto" />
+        <SectionHeading eyebrow="Gallery" title="A look inside" align="center" className="mx-auto" />
         <div className="mt-24 grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-8">
           {cols.map((col, i) => (
             <Parallax key={i} offset={col.offset} className={i === 2 ? "hidden md:block" : undefined}>

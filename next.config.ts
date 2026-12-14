@@ -2,10 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
-  partialPrefetching: true,
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/**" }],
+    qualities: [75, 90],
+    deviceSizes: [640, 828, 1200, 1920, 2560],
   },
+  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {

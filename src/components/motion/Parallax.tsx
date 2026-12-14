@@ -40,7 +40,7 @@ export function ParallaxImage({
         className="absolute inset-0 will-change-transform"
         style={reduce ? undefined : { y, scale: 1 + speed * 2 }}
       >
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} quality={90} className="object-cover" />
       </motion.div>
       {children}
     </div>

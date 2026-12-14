@@ -21,7 +21,7 @@ export function PageHero({ eyebrow, title, image, alt, height = "tall", children
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const imageScale = useTransform(scrollYProgress, [0, 1], [1.05, 1.18]);
+  const imageScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
   const copyY = useTransform(scrollYProgress, [0, 1], ["0%", "-40%"]);
   const copyOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
@@ -31,7 +31,7 @@ export function PageHero({ eyebrow, title, image, alt, height = "tall", children
       className={`relative overflow-hidden bg-ink ${height === "full" ? "h-svh min-h-[640px]" : "h-[78svh] min-h-[520px]"}`}
     >
       <motion.div className="absolute inset-0" style={reduce ? undefined : { y: imageY, scale: imageScale }}>
-        <Image src={image} alt={alt} fill priority sizes="100vw" className="object-cover" />
+        <Image src={image} alt={alt} fill priority quality={90} sizes="100vw" className="object-cover" />
       </motion.div>
       <div className="absolute inset-0 bg-linear-to-b from-ink/40 via-ink/10 to-ink/60" />
 

@@ -1,69 +1,73 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { ease } from "@/lib/motion";
+import { site } from "@/config/site";
 
 const field = "w-full border-b border-stone bg-transparent py-3 text-ink outline-none transition-colors focus:border-ink placeholder:text-mute";
 
-/** Mock enquiry form. Wire `onSubmit` to your form backend or email service. */
+/**
+ * Enquiry form with no backend: builds a WhatsApp message from the fields and
+ * opens it in WhatsApp (app or web) addressed to the hotel. The guest taps send there.
+ */
 export function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [opened, setOpened] = useState(false);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSent(true);
+    const d = new FormData(e.currentTarget);
+    const get = (k: string) => String(d.get(k) ?? "").trim();
+    const lines = [`Hello ${site.name}, I would like to make an enquiry.`, "", `Name: ${get("name")}`];
+    if (get("phone")) lines.push(`Phone: ${get("phone")}`);
+    if (get("checkin")) lines.push(`Check-in: ${get("checkin")}`);
+    if (get("checkout")) lines.push(`Check-out: ${get("checkout")}`);
+    lines.push(`Guests: ${get("guests")}`, "", get("message"));
+    const url = `${site.booking.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    setOpened(true);
   }
 
   return (
-    <AnimatePresence mode="wait">
-      {sent ? (
-        <motion.div
-          key="sent"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: ease.outExpo }}
-          className="flex min-h-[420px] flex-col justify-center border-t border-ink pt-10"
-        >
-          <p className="font-display text-display-sm text-ink">Thank you. We will reply within a day.</p>
-          <button type="button" onClick={() => setSent(false)} className="mt-8 self-start text-eyebrow uppercase text-ink link-underline">
-            Send another
-          </button>
-        </motion.div>
-      ) : (
-        <motion.form key="form" onSubmit={onSubmit} exit={{ opacity: 0 }} className="grid gap-8 sm:grid-cols-2">
-          <label className="flex flex-col gap-2">
-            <span className="eyebrow">Name</span>
-            <input name="name" required autoComplete="name" className={field} />
-          </label>
-          <label className="flex flex-col gap-2">
-            <span className="eyebrow">Email</span>
-            <input name="email" type="email" required autoComplete="email" className={field} />
-          </label>
-          <label className="flex flex-col gap-2">
-            <span className="eyebrow">Phone</span>
-            <input name="phone" type="tel" autoComplete="tel" className={field} />
-          </label>
-          <label className="flex flex-col gap-2">
-            <span className="eyebrow">Subject</span>
-            <select name="subject" defaultValue="Stay" className={field}>
-              <option>Stay</option>
-              <option>Group or event</option>
-              <option>Press</option>
-              <option>Something else</option>
-            </select>
-          </label>
-          <label className="flex flex-col gap-2 sm:col-span-2">
-            <span className="eyebrow">Message</span>
-            <textarea name="message" rows={5} required className={`${field} resize-none`} />
-          </label>
-          <div className="sm:col-span-2">
-            <button type="submit" className="bg-ink px-10 py-4 text-eyebrow uppercase text-paper transition-colors hover:bg-graphite">
-              Send enquiry
-            </button>
-          </div>
-        </motion.form>
-      )}
-    </AnimatePresence>
+    <form onSubmit={onSubmit} className="grid gap-8 sm:grid-cols-2">
+      <label className="flex flex-col gap-2">
+        <span className="eyebrow">Name</span>
+        <input name="name" required autoComplete="name" className={field} />
+      </label>
+      <label className="flex flex-col gap-2">
+        <span className="eyebrow">Phone (optional)</span>
+        <input name="phone" type="tel" autoComplete="tel" className={field} />
+      </label>
+      <label className="flex flex-col gap-2">
+        <span className="eyebrow">Check-in (optional)</span>
+        <input name="checkin" type="date" className={`${field} [color-scheme:light]`} />
+      </label>
+      <label className="flex flex-col gap-2">
+        <span className="eyebrow">Check-out (optional)</span>
+        <input name="checkout" type="date" className={`${field} [color-scheme:light]`} />
+      </label>
+      <label className="flex flex-col gap-2 sm:col-span-2">
+        <span className="eyebrow">Guests</span>
+        <select name="guests" defaultValue="2" className={field}>
+          {[1, 2, 3, 4, 5, 6].map((n) => (
+            <option key={n} value={n}>
+              {n} {n === 1 ? "guest" : "guests"}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="flex flex-col gap-2 sm:col-span-2">
+        <span className="eyebrow">Message</span>
+        <textarea name="message" rows={5} required className={`${field} resize-none`} />
+      </label>
+      <div className="sm:col-span-2">
+        <button type="submit" className="bg-ink px-10 py-4 text-eyebrow uppercase text-paper transition-colors hover:bg-graphite">
+          Send on WhatsApp ↗
+        </button>
+        <p className="mt-5 max-w-copy text-sm text-mute" role="status">
+          {opened
+            ? "WhatsApp should have opened with your message ready. Tap send there to reach us. If nothing opened, use the WhatsApp button on this page."
+            : "This opens WhatsApp with your message ready to send."}
+        </p>
+      </div>
+    </form>
   );
 }
