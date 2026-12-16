@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { useRef, type ReactNode } from "react";
 import { cn } from "@/lib/motion";
+import { useCalmMotion } from "@/lib/useCalmMotion";
 
 type ParallaxImageProps = {
   src: string;
@@ -30,14 +31,14 @@ export function ParallaxImage({
   children,
 }: ParallaxImageProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [`-${speed * 100}%`, `${speed * 100}%`]);
 
   return (
     <div ref={ref} className={cn("relative overflow-hidden bg-stone", className)}>
       <motion.div
-        className="absolute inset-0 will-change-transform"
+        className={cn("absolute inset-0", reduce ? "drift" : "will-change-transform")}
         style={reduce ? undefined : { y, scale: 1 + speed * 2 }}
       >
         <Image src={src} alt={alt} fill sizes={sizes} priority={priority} quality={90} className="object-cover" />
@@ -57,12 +58,12 @@ type ParallaxProps = {
 /** Moves any block vertically at a different rate than the page. */
 export function Parallax({ children, className, offset = 80 }: ParallaxProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useCalmMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [offset, -offset]);
 
   return (
-    <motion.div ref={ref} className={cn("will-change-transform", className)} style={reduce ? undefined : { y }}>
+    <motion.div ref={ref} className={cn(!reduce && "will-change-transform", className)} style={reduce ? undefined : { y }}>
       {children}
     </motion.div>
   );

@@ -148,3 +148,24 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Slow ambient drift for images on touch / small screens. Scroll-linked parallax
+   is off there (it stutters on phones); this is time-based, so the browser runs
+   it on the compositor and it stays smooth. */
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(0, -1.5%, 0) scale(1.1); }
+}
+
+@media (pointer: coarse), (max-width: 1023px) {
+  .drift {
+    animation: drift 22s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drift {
+    animation: none !important;
+  }
+}

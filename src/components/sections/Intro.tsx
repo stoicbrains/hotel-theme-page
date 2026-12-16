@@ -25,8 +25,8 @@ export function Intro() {
         </div>
 
         <div className="relative lg:col-span-6 lg:col-start-7">
-          <ParallaxImage src={site.images.intro} alt="Hotel Satyam Residency at night" speed={0.12} sizes="(min-width:1024px) 45vw, 100vw" className="aspect-[4/5]" />
-          <Parallax offset={120} className="absolute -bottom-16 -left-8 hidden w-[42%] sm:block lg:-left-24">
+          <ParallaxImage src={site.images.intro} alt="Hotel Satyam Residency at night" speed={0.04} sizes="(min-width:1024px) 45vw, 100vw" className="aspect-[3/4]" />
+          <Parallax offset={120} className="absolute -bottom-16 -left-8 hidden w-[30%] sm:block lg:-left-24 lg:w-[34%]">
             <ParallaxImage src={site.images.introDetail} alt="Bedroom detail" speed={0.08} sizes="20vw" className="aspect-[3/4] border-8 border-paper" />
           </Parallax>
         </div>

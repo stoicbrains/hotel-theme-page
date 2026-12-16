@@ -23,7 +23,7 @@ const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(site.location)}
 export default function ContactPage() {
   return (
     <>
-      <PageHero eyebrow="Contact us" title="Write, call, or just turn up" image={site.images.contactHero} alt="Hotel Satyam Residency entrance at night" />
+      <PageHero eyebrow="Contact us" title="Write, call, or just turn up" image={site.images.contactHero} portrait alt="Hotel Satyam Residency entrance at night" />
 
       <section className="py-section">
         <div className="container-site grid gap-20 lg:grid-cols-12">
