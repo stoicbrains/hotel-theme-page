@@ -38,13 +38,13 @@ export const site = {
 
   images: {
     hero: photo("room-swan-twin.jpg"),
-    intro: photo("building-night.jpg"),
+    intro: photo("satyam-building-night.jpg"),
     introDetail: photo("room-red-twin-tv.jpg"),
     band: photo("room-red-double.jpg"),
     aboutHero: photo("room-swan-single.jpg"),
     aboutStory: photo("room-red-twin-tv.jpg"),
     aboutBand: photo("room-blue-single.jpg"),
-    contactHero: photo("building-night.jpg"),
+    contactHero: photo("satyam-building-night.jpg"),
     gallery: [
       photo("room-red-bed-tv.jpg"),
       photo("room-blue-single.jpg"),
